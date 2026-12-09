@@ -16,7 +16,6 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# ChatGPT-inspired clean, centered dark/light-adaptive styling
 st.markdown(
     """
     <style>
@@ -91,7 +90,6 @@ if "messages" not in st.session_state:
 if "pending_prompt" not in st.session_state:
     st.session_state.pending_prompt = None
 
-# Minimal sidebar for dataset viewer & new chat reset (keeps main canvas uncluttered like ChatGPT)
 with st.sidebar:
     st.markdown(f"### {profile['name']} Explorer")
     st.caption(f"Model: `{MODEL_ID}`")
@@ -108,7 +106,6 @@ with st.sidebar:
         st.line_chart(climate_df.set_index("month")[["avg_low_c", "mean_temp_c", "avg_high_c"]])
         st.dataframe(climate_df, use_container_width=True, hide_index=True)
 
-# Top model pill + centered welcome screen when chat is empty
 st.caption(f"Timergara Assistant · `{MODEL_ID}`")
 
 if not st.session_state.messages:
@@ -135,12 +132,10 @@ if not st.session_state.messages:
             st.session_state.pending_prompt = suggestion
             st.rerun()
 
-# Render conversation history
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-# Chat input pinned at bottom (ChatGPT style)
 typed_prompt = st.chat_input("Message Timergara AI...")
 prompt = typed_prompt or st.session_state.pending_prompt
 
@@ -160,14 +155,10 @@ if prompt:
     system_instruction = (
         "You are a helpful, concise AI assistant for Timergara (Lower Dir, Khyber Pakhtunkhwa, Pakistan). "
         "Ground your answers in the provided dataset whenever relevant, and clearly state if a requested "
-        "detail is outside the dataset.
-
-"
-        f"TIMERGARA DATASET:
-{dataset_context}"
+        "detail is outside the dataset.\n\n"
+        f"TIMERGARA DATASET:\n{dataset_context}"
     )
 
-    # Build multi-turn conversation contents
     conversation_contents = [
         types.Content(
             role="user" if m["role"] == "user" else "model",
